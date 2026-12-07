@@ -1,0 +1,5 @@
+*.class
+.vscode/
+*.tmp
+.DS_Store
+Thumbs.db
