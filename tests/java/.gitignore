@@ -1,0 +1,12 @@
+# Java compiled files
+*.class
+
+# VS Code
+.vscode/
+
+# Temporary files
+*.tmp
+
+# Operating system
+.DS_Store
+Thumbs.db
