@@ -1,5 +1,6 @@
 
 package visitor;
+import ast.statements.LocalVariableNode;
 import ast.declarations.ParameterNode;
 import ast.statements.ReturnNode;
 import ast.expressions.IdentifierNode;
@@ -9,7 +10,7 @@ import ast.expressions.MethodCallNode;
 import ast.declarations.MethodNode;
 import ast.statements.BlockNode;
 import ast.declarations.FieldNode;
-import ast.expressions.LiteralNode;
+
 
 import generated.JavaParser;
 import generated.JavaParserBaseVisitor;
@@ -241,9 +242,15 @@ public ASTNode visitBlock(
 }
 
 
+
 @Override
 public ASTNode visitStatement(
         JavaParser.StatementContext ctx) {
+
+    // Local Variable Declaration
+    if (ctx.localVariableDeclaration() != null) {
+        return visit(ctx.localVariableDeclaration());
+    }
 
     // Return Statement
     if (ctx.RETURN() != null) {
@@ -272,6 +279,28 @@ public ASTNode visitStatement(
     return null;
 }
 
+
+@Override
+public ASTNode visitLocalVariableDeclaration(
+    JavaParser.LocalVariableDeclarationContext ctx
+) {
+
+    String type = ctx.type().getText();
+    String name = ctx.IDENTIFIER().getText();
+
+    ASTNode initialValue = null;
+
+    if (ctx.expression() != null) {
+        initialValue = visit(ctx.expression());
+    }
+
+    return new LocalVariableNode(
+        type,
+        name,
+        initialValue,
+        ctx.getStart().getLine()
+    );
+}
 
 
 }

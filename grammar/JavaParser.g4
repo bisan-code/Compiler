@@ -90,12 +90,16 @@ block
 // =====================================
 
 statement
-    : RETURN expression? SEMICOLON
+    : localVariableDeclaration
+    | RETURN expression? SEMICOLON
     | expression SEMICOLON
     ;
 
 
-// =====================================
+
+localVariableDeclaration
+    : type IDENTIFIER (ASSIGN expression)? SEMICOLON
+    ;
 
 expression
     : primaryExpression (DOT IDENTIFIER)*

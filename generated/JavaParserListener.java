@@ -140,6 +140,16 @@ public interface JavaParserListener extends ParseTreeListener {
 	 */
 	void exitStatement(JavaParser.StatementContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link JavaParser#localVariableDeclaration}.
+	 * @param ctx the parse tree
+	 */
+	void enterLocalVariableDeclaration(JavaParser.LocalVariableDeclarationContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JavaParser#localVariableDeclaration}.
+	 * @param ctx the parse tree
+	 */
+	void exitLocalVariableDeclaration(JavaParser.LocalVariableDeclarationContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link JavaParser#expression}.
 	 * @param ctx the parse tree
 	 */

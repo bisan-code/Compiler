@@ -1,6 +1,7 @@
 
 package symboltable;
-
+import ast.statements.BlockNode;
+import ast.statements.LocalVariableNode;
 import ast.base.ASTNode;
 import ast.declarations.ProgramNode;
 import ast.declarations.ClassNode;
@@ -109,9 +110,47 @@ public class SymbolTableBuilder {
 
             symbolTable.addSymbol(parameterSymbol);
         }
+        // Process local variables
+        processLocalVariables(method.getBody(), method.getMethodName());
+        
     }
+
 
     public SymbolTable getSymbolTable() {
         return symbolTable;
     }
+
+
+    // Process Local Variables
+private void processLocalVariables(BlockNode block, String methodName) {
+
+    for (ASTNode statement : block.getStatements()) {
+
+        if (statement instanceof LocalVariableNode) {
+
+            LocalVariableNode localVariable =
+                (LocalVariableNode) statement;
+
+            Object value = null;
+
+            if (localVariable.getInitialValue() instanceof LiteralNode) {
+                LiteralNode literal =
+                    (LiteralNode) localVariable.getInitialValue();
+
+                value = literal.getValue();
+            }
+
+            Symbol localSymbol = new Symbol(
+                localVariable.getName(),
+                "LocalVariable",
+                localVariable.getType(),
+                methodName,
+                localVariable.getLineNumber(),
+                value
+            );
+
+            symbolTable.addSymbol(localSymbol);
+        }
+    }
+}
 }

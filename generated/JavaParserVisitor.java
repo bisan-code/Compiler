@@ -91,6 +91,12 @@ public interface JavaParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitStatement(JavaParser.StatementContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link JavaParser#localVariableDeclaration}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitLocalVariableDeclaration(JavaParser.LocalVariableDeclarationContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link JavaParser#expression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result

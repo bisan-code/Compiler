@@ -10,9 +10,13 @@ public class TestClass {
     private String name = "Ahmed";
 
     public void display() {
-        System.out.println("Hello\nWorld");
-          return;
-    }
+
+    int count = 10;
+    String message = "Welcome";
+
+    System.out.println("Hello\nWorld");
+    return;
+}
 
     public int getAge() {
     return age;
