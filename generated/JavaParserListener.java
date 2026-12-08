@@ -80,6 +80,36 @@ public interface JavaParserListener extends ParseTreeListener {
 	 */
 	void exitMethodDeclaration(JavaParser.MethodDeclarationContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link JavaParser#returnType}.
+	 * @param ctx the parse tree
+	 */
+	void enterReturnType(JavaParser.ReturnTypeContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JavaParser#returnType}.
+	 * @param ctx the parse tree
+	 */
+	void exitReturnType(JavaParser.ReturnTypeContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JavaParser#parameterList}.
+	 * @param ctx the parse tree
+	 */
+	void enterParameterList(JavaParser.ParameterListContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JavaParser#parameterList}.
+	 * @param ctx the parse tree
+	 */
+	void exitParameterList(JavaParser.ParameterListContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link JavaParser#parameter}.
+	 * @param ctx the parse tree
+	 */
+	void enterParameter(JavaParser.ParameterContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link JavaParser#parameter}.
+	 * @param ctx the parse tree
+	 */
+	void exitParameter(JavaParser.ParameterContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link JavaParser#type}.
 	 * @param ctx the parse tree
 	 */

@@ -11,7 +11,21 @@ public class TestClass {
 
     public void display() {
         System.out.println("Hello\nWorld");
+          return;
     }
+
+    public int getAge() {
+    return age;
+}
+
+public String getName() {
+    return name;
+}
+
+public void updateProduct(int id, String name) {
+    System.out.println(name);
+}
+
 
     /*
        Multi-line comment

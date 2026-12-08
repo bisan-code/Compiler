@@ -55,6 +55,24 @@ public interface JavaParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitMethodDeclaration(JavaParser.MethodDeclarationContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link JavaParser#returnType}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitReturnType(JavaParser.ReturnTypeContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JavaParser#parameterList}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitParameterList(JavaParser.ParameterListContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link JavaParser#parameter}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitParameter(JavaParser.ParameterContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link JavaParser#type}.
 	 * @param ctx the parse tree
 	 * @return the visitor result

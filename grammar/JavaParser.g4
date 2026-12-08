@@ -53,9 +53,22 @@ fieldDeclaration
 
 methodDeclaration
     : (PUBLIC | PRIVATE | PROTECTED)?
-      VOID IDENTIFIER
-      LPAREN RPAREN
+      returnType IDENTIFIER
+      LPAREN parameterList? RPAREN
       block
+    ;
+
+    returnType
+    : type
+    | VOID
+    ;
+
+    parameterList
+    : parameter (COMMA parameter)*
+    ;
+
+parameter
+    : type IDENTIFIER
     ;
 
 

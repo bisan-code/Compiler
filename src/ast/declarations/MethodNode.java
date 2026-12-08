@@ -4,11 +4,15 @@ package ast.declarations;
 import ast.base.ASTNode;
 import ast.statements.BlockNode;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class MethodNode extends ASTNode {
 
     private String returnType;
     private String methodName;
     private BlockNode body;
+    private List<ParameterNode> parameters;
 
     public MethodNode(
         String returnType,
@@ -21,6 +25,7 @@ public class MethodNode extends ASTNode {
         this.returnType = returnType;
         this.methodName = methodName;
         this.body = body;
+        this.parameters = new ArrayList<>();
     }
 
     public String getReturnType() {
@@ -35,6 +40,14 @@ public class MethodNode extends ASTNode {
         return body;
     }
 
+    public List<ParameterNode> getParameters() {
+        return parameters;
+    }
+
+    public void addParameter(ParameterNode parameter) {
+        parameters.add(parameter);
+    }
+
     @Override
     public void print(String indentation) {
 
@@ -42,6 +55,10 @@ public class MethodNode extends ASTNode {
             indentation + nodeName + ": "
             + returnType + " " + methodName
         );
+
+        for (ParameterNode parameter : parameters) {
+            parameter.print(indentation + "  ");
+        }
 
         if (body != null) {
             body.print(indentation + "  ");

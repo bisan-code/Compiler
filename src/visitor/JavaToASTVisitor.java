@@ -1,5 +1,7 @@
 
 package visitor;
+import ast.declarations.ParameterNode;
+import ast.statements.ReturnNode;
 import ast.expressions.IdentifierNode;
 import ast.expressions.LiteralNode;
 import ast.expressions.MemberAccessNode;
@@ -177,22 +179,47 @@ public ASTNode visitPrimaryExpression(
 
 
 
+
+
 @Override
 public ASTNode visitMethodDeclaration(
         JavaParser.MethodDeclarationContext ctx) {
 
-    String returnType = ctx.VOID().getText();
+    String returnType = ctx.returnType().getText();
     String methodName = ctx.IDENTIFIER().getText();
 
     BlockNode body = (BlockNode) visit(ctx.block());
 
-    return new MethodNode(
+    MethodNode method = new MethodNode(
         returnType,
         methodName,
         body,
         ctx.getStart().getLine()
     );
+
+    // Read method parameters
+    if (ctx.parameterList() != null) {
+
+        for (JavaParser.ParameterContext parameterCtx
+                : ctx.parameterList().parameter()) {
+
+            String parameterType = parameterCtx.type().getText();
+            String parameterName = parameterCtx.IDENTIFIER().getText();
+
+            ParameterNode parameter = new ParameterNode(
+                parameterType,
+                parameterName,
+                parameterCtx.getStart().getLine()
+            );
+
+            method.addParameter(parameter);
+        }
+    }
+
+    return method;
 }
+
+
 
 @Override
 public ASTNode visitBlock(
@@ -213,10 +240,26 @@ public ASTNode visitBlock(
     return block;
 }
 
+
 @Override
 public ASTNode visitStatement(
         JavaParser.StatementContext ctx) {
 
+    // Return Statement
+    if (ctx.RETURN() != null) {
+        ASTNode expression = null;
+
+        if (ctx.expression() != null) {
+            expression = visit(ctx.expression());
+        }
+
+        return new ReturnNode(
+            expression,
+            ctx.getStart().getLine()
+        );
+    }
+
+    // Expression Statement
     if (ctx.expression() != null) {
         ASTNode expression = visit(ctx.expression());
 
@@ -228,6 +271,7 @@ public ASTNode visitStatement(
 
     return null;
 }
+
 
 
 }
