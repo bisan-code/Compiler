@@ -1,6 +1,10 @@
 
 lexer grammar JavaLexer;
 
+@header {
+package generated;
+}
+
 
 // =====================================
 PACKAGE   : 'package';

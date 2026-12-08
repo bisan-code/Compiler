@@ -1,20 +1,20 @@
 
 parser grammar JavaParser;
 
+@header {
+package generated;
+}
+
 options {
     tokenVocab = JavaLexer;
 }
 
-// =====================================
-// Entry Point
 // =====================================
 
 compilationUnit
     : packageDeclaration? classDeclaration EOF
     ;
 
-// =====================================
-// Package
 // =====================================
 
 packageDeclaration
@@ -26,15 +26,11 @@ qualifiedName
     ;
 
 // =====================================
-// Class
-// =====================================
 
 classDeclaration
     : PUBLIC? CLASS IDENTIFIER LBRACE classMember* RBRACE
     ;
 
-// =====================================
-// Class Members
 // =====================================
 
 classMember
@@ -42,8 +38,7 @@ classMember
     | methodDeclaration
     ;
 
-// =====================================
-// Fields
+
 // =====================================
 
 fieldDeclaration
@@ -53,8 +48,7 @@ fieldDeclaration
       SEMICOLON
     ;
 
-// =====================================
-// Methods
+
 // =====================================
 
 methodDeclaration
@@ -64,8 +58,7 @@ methodDeclaration
       block
     ;
 
-// =====================================
-// Types
+
 // =====================================
 
 type
@@ -73,16 +66,14 @@ type
     | STRING_KW
     ;
 
-// =====================================
-// Blocks
+
 // =====================================
 
 block
     : LBRACE statement* RBRACE
     ;
 
-// =====================================
-// Statements
+
 // =====================================
 
 statement
@@ -90,8 +81,7 @@ statement
     | expression SEMICOLON
     ;
 
-// =====================================
-// Expressions
+
 // =====================================
 
 expression
