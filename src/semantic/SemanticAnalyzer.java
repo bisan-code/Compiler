@@ -68,7 +68,8 @@ public class SemanticAnalyzer {
     checkBlock(
     method.getBody(),
     method.getMethodName(),
-    className
+    className,
+    method.getReturnType()
 );
 
         
@@ -178,7 +179,8 @@ private void checkExpression(
 private void checkBlock(
     BlockNode block,
     String methodName,
-    String className
+    String className,
+     String methodReturnType
 ) {
 
     if (block == null) {
@@ -190,14 +192,16 @@ private void checkBlock(
         // Return Statement
         if (statement instanceof ReturnNode) {
 
-            ReturnNode returnNode = (ReturnNode) statement;
+    ReturnNode returnNode = (ReturnNode) statement;
 
-            checkExpression(
-                returnNode.getValue(),
-                methodName,
-                className
-            );
-        }
+    checkExpression(
+        returnNode.getValue(),
+        methodName,
+        className
+    );
+
+    checkReturnType(returnNode, methodReturnType);
+}
 
         // Expression Statement
         else if (statement instanceof ExpressionStatementNode) {
@@ -320,6 +324,76 @@ private void checkDuplicateVariables(MethodNode method) {
                 }
             }
         }
+
+
+
+        private void checkReturnType(
+    ReturnNode returnNode,
+    String expectedType
+) {
+
+    ASTNode value = returnNode.getValue();
+
+    // Void method should not return a value
+    if (expectedType.equals("void")) {
+
+        if (value != null) {
+            System.out.println(
+                "Semantic Error: Void method should not return a value at line "
+                + returnNode.getLineNumber()
+            );
+        }
+
+        return;
+    }
+
+    // Non-void method should return a value
+    if (value == null) {
+
+        System.out.println(
+            "Semantic Error: Method should return "
+            + expectedType
+            + " but no value was returned at line "
+            + returnNode.getLineNumber()
+        );
+
+        return;
+    }
+
+    // Currently, check literal return values only
+    if (value instanceof LiteralNode) {
+
+        LiteralNode literal = (LiteralNode) value;
+
+        String actualType = literal.getLiteralType();
+
+        boolean compatible = false;
+
+        if (expectedType.equals("int")
+                && actualType.equals("INTEGER")) {
+
+            compatible = true;
+        }
+
+        else if (expectedType.equals("String")
+                && actualType.equals("STRING")) {
+
+            compatible = true;
+        }
+
+        if (!compatible) {
+
+            System.out.println(
+                "Semantic Error: Return type mismatch. Expected "
+                + expectedType
+                + " but found "
+                + actualType
+                + " at line "
+                + returnNode.getLineNumber()
+            );
+        }
+    }
+}
 
 
     

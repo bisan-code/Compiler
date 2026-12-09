@@ -22,7 +22,8 @@ public class SemanticAnalyzerTest {
      //  String filePath = "tests/java/invalid/UndeclaredVariableTest.java";
        // String filePath = "tests/java/invalid/DuplicateVariableTest.java";
 
-       String filePath = "tests/java/invalid/TypeMismatchTest.java";
+       //String filePath = "tests/java/invalid/TypeMismatchTest.java";
+      String filePath = "tests/java/invalid/ReturnTypeTest.java";
         CharStream input = CharStreams.fromStream(
             new FileInputStream(filePath)
         );
